@@ -11,3 +11,8 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+from order.dashboard import dashboard
+
+urlpatterns += [
+    path("orders/dashboard/", dashboard, name="orders_dashboard"),
+]
